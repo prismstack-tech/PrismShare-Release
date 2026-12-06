@@ -1,1 +1,213 @@
-# PrismShare-Release
+<p align="center">
+  <img src="docs/images/logo.png" alt="PrismShare" width="320">
+</p>
+
+<h1 align="center">PrismShare™ for Windows</h1>
+
+<p align="center">
+  <b>See and control another Windows computer over the internet with a 9-digit ID and a passcode.</b><br>
+  Peer-to-peer and end-to-end encrypted. No account, no login, nothing to install.
+</p>
+
+<p align="center">
+  <a href="https://github.com/prismstack-tech/PrismShare-Release/raw/main/PrismShare-1.0.0.exe"><b>⬇ Download PrismShare 1.0.0 (Windows, 72 MB)</b></a>
+</p>
+
+---
+
+## Contents
+
+1. [Download](#1-download)
+2. [Start PrismShare](#2-start-prismshare)
+3. [Share your screen (let someone connect to you)](#3-share-your-screen)
+4. [Connect to another computer](#4-connect-to-another-computer)
+5. [If it can't connect: connect by IP address](#5-if-it-cant-connect-connect-by-ip-address)
+6. [Settings](#6-settings)
+7. [Safety and privacy](#7-safety-and-privacy)
+8. [Limits](#8-limits)
+9. [Uninstall](#9-uninstall)
+10. [Troubleshooting](#10-troubleshooting)
+
+---
+
+## 1. Download
+
+| File | Description |
+|---|---|
+| [`PrismShare-1.0.0.exe`](PrismShare-1.0.0.exe) | The app: a single portable file for Windows 10/11 (64-bit) |
+| [`PrismShare-1.0.0.exe.sha256`](PrismShare-1.0.0.exe.sha256) | SHA-256 checksum, to check the download |
+
+**Requirements:** Windows 10 or 11 (64-bit) and an internet connection. You do **not** need admin rights.
+
+**Check the download (optional).** In PowerShell, in the folder where you saved the file:
+
+```powershell
+Get-FileHash .\PrismShare-1.0.0.exe -Algorithm SHA256
+```
+
+The hash must be:
+
+```
+AE3F177B751EA187114F60CCE97536609B2DFD9685FDE291FFDEFA200F896407
+```
+
+---
+
+## 2. Start PrismShare
+
+PrismShare is **portable**: there is no installer.
+
+1. Save `PrismShare-1.0.0.exe` anywhere, such as the Desktop, Downloads or a USB stick.
+2. Double-click it. The first start takes a few extra seconds.
+3. If Windows shows **"Windows protected your PC"** (SmartScreen), click **More info** and then **Run anyway**. This appears because the app is not code-signed yet.
+4. When you share your screen for the first time, Windows Firewall may ask about network access. Click **Allow** for **Private networks**.
+
+**Both computers must have PrismShare open at the same time.**
+
+PrismShare opens on the Home screen. Choose what you want to do:
+
+<p align="center"><img src="docs/images/home.png" alt="PrismShare Home screen" width="760"></p>
+
+- **Share my screen**: let someone else view (and, if you allow it, control) **this** computer.
+- **Connect to a screen**: view and control **another** computer.
+
+The bar at the bottom shows your network. **Network: Good** means direct connections will probably work.
+
+---
+
+## 3. Share your screen
+
+Do this on the computer that **someone else** will view or control.
+
+1. On the Home screen, click **Share**.
+2. PrismShare shows **Your ID** and a **Passcode**:
+
+   <p align="center"><img src="docs/images/share.png" alt="Share my screen: ID and passcode" width="760"></p>
+
+3. Give the ID and passcode to the other person, for example by phone or WhatsApp. **Copy** puts both on the clipboard.
+4. When they connect, PrismShare asks you to **Allow** or **Deny**. You decide whether they may only **view** or also **control** the mouse and keyboard. If you do nothing, the request is denied after 30 seconds.
+5. While someone is connected, a **red bar** at the top of the screen and a **red border** show that your screen is being viewed.
+6. To end the session at any time, click **Disconnect** on the red bar or press **Ctrl + Alt + Shift + X**.
+
+> **Tips**
+> - **New passcode** creates a new passcode at once. PrismShare also creates a new one after every session.
+> - After 3 wrong passcode attempts, PrismShare changes the passcode and pauses for 60 seconds.
+> - **Stop sharing** turns sharing off. Nobody can connect until you click **Share** again.
+
+---
+
+## 4. Connect to another computer
+
+Do this on **your** computer, to view or control the other one.
+
+1. Ask the other person to click **Share** and tell you their **ID** and **Passcode**.
+2. On the Home screen, click **Connect**.
+3. On the **By ID** tab, type the **Partner ID** and the **Passcode**. Spaces, dashes and lower-case letters are fine.
+
+   <p align="center"><img src="docs/images/connect-id.png" alt="Connect to a screen by ID" width="760"></p>
+
+4. Leave **Request control** ticked to use the mouse and keyboard. Untick it to only watch.
+5. Click **Connect** and wait for the other person to click **Allow**.
+
+**In the viewer toolbar:**
+
+| Control | What it does |
+|---|---|
+| **Fit / 100%** | Fit the remote screen in the window, or show it at full size |
+| **Full** | Full screen. The Windows key and Alt + Tab go to the remote computer only in full screen |
+| **Quality: Auto / High / Low** | Choose **Low** on a slow connection |
+| **Ctrl+Alt+Del** | Windows doesn't let apps send the real Ctrl + Alt + Del (see [Limits](#8-limits)) |
+| **Clipboard** | Send the text you copied on your computer to the other computer |
+| **fps** | Shows how many screen updates per second you receive |
+| **X** | Disconnect |
+
+---
+
+## 5. If it can't connect: connect by IP address
+
+Some networks block direct connections, for example two mobile hotspots or an office or college Wi-Fi that blocks UDP. If **By ID** does not connect, try these in order:
+
+**A. Tailscale or ZeroTier (free, recommended)**
+
+1. Install [Tailscale](https://tailscale.com/download) (or ZeroTier) on **both** computers and sign in to the same account or network.
+2. On the sharing computer, click **Share**. Under **Allow connect by IP**, PrismShare shows its IP addresses. A Tailscale address starts with `100.`.
+3. On the other computer, click **Connect** and open the **By IP address** tab.
+4. Type that **Address** and the **Passcode**. Leave **Port** at `47800`. Click **Connect**.
+
+<p align="center"><img src="docs/images/connect-ip.png" alt="Connect to a screen by IP address" width="760"></p>
+
+**B. Same office or home network (LAN):** use the `192.168.x.x` address shown on the sharing computer, in the same way.
+
+**C. Another network:** for example, use a phone hotspot on one side.
+
+**D. Your own relay server (advanced):** paste the relay's 64-character key in **Settings → Relay** on **both** computers.
+
+---
+
+## 6. Settings
+
+Click **Settings** at the top right of the Home screen.
+
+<p align="center"><img src="docs/images/settings.png" alt="PrismShare Settings" width="760"></p>
+
+| Setting | What it does |
+|---|---|
+| **Device name** | The name the other person sees when you connect |
+| **Max frame rate** | Upper limit for screen updates per second. Lower it on slow computers or connections |
+| **Quality** | **Auto** adapts to the connection. **High** or **Low** fixes the level |
+| **Allow connect by IP** / **Port** | Lets others connect by IP address (Tailscale, ZeroTier, LAN). Default port: `47800` |
+| **Clipboard sync** | Shares copied **text** in both directions, only while a session is active |
+| **Relay (optional)** | Used only when a direct connection fails. Paste the same key on both computers |
+| **Run network test** | Checks whether direct connections are likely to work on this network |
+| **Open logs folder** | Opens the log files, which help when reporting a problem |
+
+Click **Save** after you change something.
+
+---
+
+## 7. Safety and privacy
+
+- **Nobody can connect without your passcode**, and you still have to click **Allow** for every connection.
+- The connection is **peer-to-peer and end-to-end encrypted**. PrismStack runs no server that your screen passes through.
+- **No account, no ads and no tracking.**
+- You always see when someone is connected (red bar and border), and you can end the session at once with **Ctrl + Alt + Shift + X**.
+- **Never give your ID and passcode to someone you don't know or trust**, for example a stranger who calls you claiming to be "tech support".
+
+---
+
+## 8. Limits
+
+These are Windows rules, not bugs:
+
+- **Ctrl + Alt + Del** cannot be sent by any app.
+- Windows that run as administrator (such as Task Manager) and UAC prompts on the shared computer can't be controlled, unless PrismShare itself was started with **Run as administrator**.
+
+---
+
+## 9. Uninstall
+
+1. Delete `PrismShare-1.0.0.exe`.
+2. To remove settings and logs too, paste `%APPDATA%\PrismShare` into the File Explorer address bar and delete that folder.
+
+---
+
+## 10. Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| "Windows protected your PC" | Click **More info**, then **Run anyway** |
+| Antivirus blocks or deletes the file | The app is not code-signed yet. Check the SHA-256 hash ([section 1](#1-download)), then allow the file in your antivirus |
+| "Wrong ID or passcode" | The passcode changes after every session and when sharing restarts. Ask for the current one |
+| It keeps trying and doesn't connect | Use Tailscale and **By IP address** ([section 5](#5-if-it-cant-connect-connect-by-ip-address)) |
+| Black screen after connecting | Wait 1–2 seconds. If it stays black, set **Quality: Low** |
+| Slow or choppy picture | Lower **Quality** or **Max frame rate**. Close video calls and downloads on both computers |
+| The mouse or keyboard does nothing | **Request control** was not ticked, or the other person allowed viewing only. Disconnect and connect again with control |
+| Can't click an admin window on the other computer | See [Limits](#8-limits) |
+
+Reporting a problem? Open **Settings → Open logs folder** and send the log files along with a description.
+
+---
+
+<p align="center">
+  © 2026 PrismStack Technology Pvt. Ltd. PrismShare™ is a trademark of PrismStack Technology Pvt. Ltd.
+</p>
