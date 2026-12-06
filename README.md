@@ -10,7 +10,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/prismstack-tech/PrismShare-Release/raw/main/PrismShare-1.0.0.exe"><b>⬇ Download PrismShare 1.0.0 (Windows, 72 MB)</b></a>
+  <a href="PrismShare-Setup-1.0.0.exe"><b>⬇ Download the PrismShare 1.0.0 installer (Windows, 76 MB)</b></a><br>
+  <sub>or the <a href="PrismShare-1.0.0.exe">portable exe</a> (72 MB, no installation)</sub>
 </p>
 
 ---
@@ -18,15 +19,16 @@
 ## Contents
 
 1. [Download](#1-download)
-2. [Start PrismShare](#2-start-prismshare)
+2. [Install and start PrismShare](#2-install-and-start-prismshare)
 3. [Share your screen (let someone connect to you)](#3-share-your-screen)
 4. [Connect to another computer](#4-connect-to-another-computer)
 5. [If it can't connect: connect by IP address](#5-if-it-cant-connect-connect-by-ip-address)
 6. [Settings](#6-settings)
 7. [Safety and privacy](#7-safety-and-privacy)
 8. [Limits](#8-limits)
-9. [Uninstall](#9-uninstall)
-10. [Troubleshooting](#10-troubleshooting)
+9. [Updates](#9-updates)
+10. [Uninstall](#10-uninstall)
+11. [Troubleshooting](#11-troubleshooting)
 
 ---
 
@@ -34,33 +36,50 @@
 
 | File | Description |
 |---|---|
-| [`PrismShare-1.0.0.exe`](PrismShare-1.0.0.exe) | The app: a single portable file for Windows 10/11 (64-bit) |
-| [`PrismShare-1.0.0.exe.sha256`](PrismShare-1.0.0.exe.sha256) | SHA-256 checksum, to check the download |
+| [`PrismShare-Setup-1.0.0.exe`](PrismShare-Setup-1.0.0.exe) | **Installer (recommended).** Installs PrismShare with Start menu shortcuts, keeps it up to date, and uninstalls it from Windows Settings |
+| [`PrismShare-Setup-1.0.0.exe.sha256`](PrismShare-Setup-1.0.0.exe.sha256) | SHA-256 checksum of the installer |
+| [`PrismShare-1.0.0.exe`](PrismShare-1.0.0.exe) | Portable app: a single file that runs without installing (no automatic updates) |
+| [`PrismShare-1.0.0.exe.sha256`](PrismShare-1.0.0.exe.sha256) | SHA-256 checksum of the portable app |
 
 **Requirements:** Windows 10 or 11 (64-bit) and an internet connection. You do **not** need admin rights.
 
 **Check the download (optional).** In PowerShell, in the folder where you saved the file:
 
 ```powershell
-Get-FileHash .\PrismShare-1.0.0.exe -Algorithm SHA256
+Get-FileHash .\PrismShare-Setup-1.0.0.exe -Algorithm SHA256
 ```
 
-The hash must be:
+The hash must match the `.sha256` file:
 
-```
-AE3F177B751EA187114F60CCE97536609B2DFD9685FDE291FFDEFA200F896407
-```
+| File | SHA-256 |
+|---|---|
+| `PrismShare-Setup-1.0.0.exe` | `28D573918A5A52CAB4A647319111D8BA10A8C7DC832BFE0429C397F0951A2D67` |
+| `PrismShare-1.0.0.exe` | `AE3F177B751EA187114F60CCE97536609B2DFD9685FDE291FFDEFA200F896407` |
 
 ---
 
-## 2. Start PrismShare
+## 2. Install and start PrismShare
 
-PrismShare is **portable**: there is no installer.
+### With the installer (recommended)
+
+1. Run `PrismShare-Setup-1.0.0.exe`. You do **not** need admin rights: PrismShare is installed for your Windows user only, in `%LOCALAPPDATA%\Programs\PrismShare`.
+2. If Windows shows **"Windows protected your PC"** (SmartScreen), click **More info** and then **Run anyway**. This appears because the installer is not code-signed yet.
+3. Choose the options and click **Install**:
+   - **Create a desktop shortcut**
+   - **Check for PrismShare updates when I sign in to Windows** (see [Updates](#9-updates))
+4. Click **Finish** to start PrismShare. Later, start it from the **Start menu → PrismShare**.
+
+### Without installing (portable)
 
 1. Save `PrismShare-1.0.0.exe` anywhere, such as the Desktop, Downloads or a USB stick.
-2. Double-click it. The first start takes a few extra seconds.
-3. If Windows shows **"Windows protected your PC"** (SmartScreen), click **More info** and then **Run anyway**. This appears because the app is not code-signed yet.
-4. When you share your screen for the first time, Windows Firewall may ask about network access. Click **Allow** for **Private networks**.
+2. Double-click it. If SmartScreen appears, click **More info** and then **Run anyway**.
+
+The portable exe does not update itself: download the new version from this page.
+
+### First start
+
+- Every start takes a few extra seconds while PrismShare unpacks itself.
+- When you share your screen for the first time, Windows Firewall may ask about network access. Click **Allow** for **Private networks**.
 
 **Both computers must have PrismShare open at the same time.**
 
@@ -184,14 +203,30 @@ These are Windows rules, not bugs:
 
 ---
 
-## 9. Uninstall
+## 9. Updates
 
-1. Delete `PrismShare-1.0.0.exe`.
-2. To remove settings and logs too, paste `%APPDATA%\PrismShare` into the File Explorer address bar and delete that folder.
+New versions are published in the [**Latest** release](https://github.com/prismstack-tech/PrismShare-Release/releases/tag/Latest). The installer adds **PrismShare Updater**, which downloads the newest version from `https://github.com/prismstack-tech/PrismShare-Release/releases/download/Latest/` and installs it.
+
+- **Automatically:** if you ticked **Check for PrismShare updates when I sign in to Windows**, the updater checks every time you sign in. It says nothing when PrismShare is up to date. When a new version is available, it asks **Update now?**
+- **By hand:** Start menu → **PrismShare** → **Check for PrismShare updates**. The updater shows the installed and the new version. Click **Update**, wait for the download, then click **Finish**.
+- **With a new installer:** run a newer `PrismShare-Setup-<version>.exe`. It upgrades the installed PrismShare and keeps your settings.
+
+If PrismShare is open during an update, you are asked to close it. Any active remote session ends. Your settings, ID and logs are kept.
 
 ---
 
-## 10. Troubleshooting
+## 10. Uninstall
+
+**Installed with the installer:** open **Settings → Apps → Installed apps**, find **PrismShare**, click **⋯ → Uninstall**. You can also use Start menu → **PrismShare** → **Uninstall PrismShare**.
+
+- If PrismShare is running, you are asked to close it first.
+- At the end you are asked whether to delete your settings and logs as well (`%APPDATA%\PrismShare`). Choose **No** to keep them for a later reinstall.
+
+**Portable exe:** delete `PrismShare-1.0.0.exe`. To remove settings and logs too, paste `%APPDATA%\PrismShare` into the File Explorer address bar and delete that folder.
+
+---
+
+## 11. Troubleshooting
 
 | Problem | Fix |
 |---|---|
@@ -203,6 +238,8 @@ These are Windows rules, not bugs:
 | Slow or choppy picture | Lower **Quality** or **Max frame rate**. Close video calls and downloads on both computers |
 | The mouse or keyboard does nothing | **Request control** was not ticked, or the other person allowed viewing only. Disconnect and connect again with control |
 | Can't click an admin window on the other computer | See [Limits](#8-limits) |
+| "Could not check for PrismShare updates" | No internet connection, or GitHub is blocked on this network. Try again later, or download the new installer from this page |
+| The installer says PrismShare must be closed | Click **OK** to close it, or close PrismShare yourself (also from the notification area) and try again |
 
 Reporting a problem? Open **Settings → Open logs folder** and send the log files along with a description.
 
