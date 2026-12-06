@@ -29,7 +29,6 @@
 9. [Updates](#9-updates)
 10. [Uninstall](#10-uninstall)
 11. [Troubleshooting](#11-troubleshooting)
-12. [For maintainers: building the installer and publishing updates](#12-for-maintainers-building-the-installer-and-publishing-updates)
 
 ---
 
@@ -243,43 +242,6 @@ If PrismShare is open during an update, you are asked to close it. Any active re
 | The installer says PrismShare must be closed | Click **OK** to close it, or close PrismShare yourself (also from the notification area) and try again |
 
 Reporting a problem? Open **Settings → Open logs folder** and send the log files along with a description.
-
----
-
-## 12. For maintainers: building the installer and publishing updates
-
-The installer is made with [Inno Setup 6](https://jrsoftware.org/isinfo.php). Its sources are in [`installer/`](installer):
-
-| File | Purpose |
-|---|---|
-| `installer/PrismShare.iss` | The setup: install, upgrade, uninstall, shortcuts, sign-in update check |
-| `installer/Updater.iss` | `PrismShare-Updater.exe`: finds and installs the newest version from the **Latest** release |
-| `installer/common.iss` | Shared settings (app GUID, GitHub URLs, version and process helpers) |
-| `installer/build.ps1` | Builds both and writes `PrismShare-Setup-<version>.exe` and its `.sha256` |
-| `installer/assets/` | Icon and wizard images |
-
-**Build the installer for a new version**
-
-1. Copy `PrismShare-<version>.exe` and `PrismShare-<version>.exe.sha256` from `PrismShare-Code\release\` into this folder.
-2. Run:
-
-   ```powershell
-   powershell -ExecutionPolicy Bypass -File installer\build.ps1
-   ```
-
-   It takes the highest `PrismShare-<version>.exe` here (or pass `-Version 1.0.1`), checks its SHA-256, and creates `PrismShare-Setup-<version>.exe` and `PrismShare-Setup-<version>.exe.sha256`.
-
-**Publish an update for installed copies**
-
-Upload these files to the GitHub release with the tag **`Latest`** (Releases → Latest → Edit → attach files):
-
-- `PrismShare-<version>.exe`: **required**. The updater picks the highest `PrismShare-<version>.exe` in that release.
-- `PrismShare-<version>.exe.sha256`: recommended. The updater then refuses a download whose SHA-256 does not match.
-- `PrismShare-Setup-<version>.exe`: for new users (the updater ignores it).
-
-Older exe files can stay in the release or be deleted. Only the highest version is used.
-
-> Do not change `AppGuid` in `installer/common.iss`. Windows uses it to recognise an installed PrismShare. With a new GUID, a new setup installs a second copy instead of upgrading.
 
 ---
 
